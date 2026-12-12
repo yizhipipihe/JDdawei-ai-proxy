@@ -1,0 +1,32 @@
+# 本地配置与登录态（含 Cookie，绝对不能提交）
+config.json
+config.local.json
+*.tmp
+*.bak
+*.log
+
+# 浏览器 profile（若生成在项目目录内）
+jd-doctor-profile/
+*-profile/
+*-test/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# 截图可能带上账号信息
+预览-*.png
+screenshot*.png
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp

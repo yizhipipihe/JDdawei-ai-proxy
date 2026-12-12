@@ -1,0 +1,12 @@
+{
+  "host": "127.0.0.1",
+  "port": 8899,
+  "jd_cookie": "",
+  "screen_item_id": 174,
+  "user_ua": "ios",
+  "verify_ssl": false,
+  "openai_model_name": "jd-ai-doctor",
+  "merge_history": true,
+  "local_api_keys": [],
+  "screen_record_id": 0
+}

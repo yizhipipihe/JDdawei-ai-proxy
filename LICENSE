@@ -1,0 +1,23 @@
+京东 AI 医生 · 本地反代
+Copyright (C) 2025
+
+本项目采用 GNU General Public License v3.0 许可。
+
+SPDX-License-Identifier: GPL-3.0-only
+
+完整许可文本见：
+  https://www.gnu.org/licenses/gpl-3.0.txt
+  https://www.gnu.org/licenses/gpl-3.0.html
+
+简要说明（不具有法律效力，以完整文本为准）：
+
+  本程序是自由软件，你可以依据自由软件基金会发布的 GNU 通用公共许可证
+  第 3 版的条款重新分发和/或修改它。
+
+  本程序分发时希望它有用，但不提供任何担保，甚至不包含适销性或
+  特定用途适用性的默示担保。详见 GNU 通用公共许可证。
+
+  你应该已经随本程序收到一份 GNU 通用公共许可证副本；如果没有，
+  请访问 https://www.gnu.org/licenses/ 获取。
+
+二次分发或修改后分发，须保留同样的开源许可并注明原作者与来源。

@@ -120,17 +120,6 @@ chmod +x start.sh relogin.sh
 | `start.sh`           | macOS / Linux：取登录态 → 起服务 → 开页面                     |
 | `relogin.sh`         | macOS / Linux：强制重新扫码                               |
 
-### 不要把 config.json 提交到仓库
-
-`config.json` 里存着你的京东登录 Cookie，**它等价于账号凭证**。仓库已用 `.gitignore` 排除该文件，但两点要注意：
-
-- 用 `git push` 上传：`.gitignore` 会生效，但仍建议 `git status` 确认一次
-- 直接拖文件夹上传 / 打包成 zip：`.gitignore` **不生效**，必须手动确认 `config.json` 没被打包进去
-
-首次运行不需要手动创建：程序用内置默认值启动，只在保存配置（登录成功或改设置）时才写出 `config.json`。想预先调参可以从 `config.example.json` 复制一份改成 `config.json`。
-
----
-
 ## 客户端接入
 
 **OpenAI**
@@ -192,6 +181,8 @@ c.messages.create(
 | `merge_history`     | 多轮对话时把历史拼进单次请求                    |
 | `local_api_keys`    | 本地鉴权，空数组 = 不校验                    |
 | `verify_ssl`        | 本机有抓包代理时保持 `false`                |
+
+配置文件不存在时程序用内置默认值启动，改过设置后才写出 `config.json`；也可复制 `config.example.json` 为 `config.json` 预先调参。
 
 ---
 

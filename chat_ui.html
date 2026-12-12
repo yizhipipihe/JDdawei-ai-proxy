@@ -112,6 +112,12 @@ footer{flex:0 0 auto;padding:12px 16px 16px;background:linear-gradient(to top,va
 .cur{display:inline-block;width:7px;height:15px;background:var(--accent);
   vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
 .dimtip{color:#6b7383;font-size:13.5px}
+.trunchint{margin-top:10px;background:#241d12;border:1px solid #4a3a20;color:#e0b872;
+  border-radius:9px;padding:9px 12px;font-size:12.5px;line-height:1.7;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.trunchint .cont-btn{border:1px solid #6a5230;background:#3a2c18;color:#f0c88a;
+  border-radius:7px;padding:4px 12px;font-size:12.5px;cursor:pointer;flex:0 0 auto}
+.trunchint .cont-btn:hover{background:#4a3820;border-color:#8a6a3a}
 @keyframes blink{50%{opacity:0}}
 
 .hist{position:absolute;top:52px;right:14px;width:310px;max-height:min(460px,70vh);
@@ -602,6 +608,31 @@ function makeTypist(append){
   };
 }
 
+/* 上游单次输出约 11000 字上限，超长回答会写到一半正常收尾（isEnd=true）。
+   代码块围栏是奇数说明 ``` 没闭合，基本可以判定为被截断。 */
+function looksTruncated(text){
+  const fences = (text.match(/```/g) || []).length;
+  if (fences % 2 === 1) return true;
+  return text.length >= 10000;
+}
+
+function addTruncHint(container){
+  const body = container.parentElement;
+  if (body.querySelector('.trunchint')) return;
+  const tip = document.createElement('div');
+  tip.className = 'trunchint';
+  tip.innerHTML = '<span>回答疑似写到一半就停了（代码块未闭合）。这是上游单次输出的长度上限。</span>' +
+    '<button class="cont-btn">继续输出</button>';
+  tip.querySelector('.cont-btn').onclick = () => {
+    tip.remove();
+    $('input').value = '继续';
+    $('input').style.height = '46px';
+    send();
+  };
+  body.appendChild(tip);
+  if (nearBottom()) toBottom();
+}
+
 async function send(){
   const ta = $('input');
   const text = ta.value.trim();
@@ -643,6 +674,7 @@ async function send(){
     box.innerHTML = md(acc);
     HISTORY.push({ role: 'assistant', content: acc });
     persist();
+    if (looksTruncated(acc)) addTruncHint(box);
     $('meta').textContent = (($('model').value || '-') + ' · ' + PROTO +
       ' · ' + ((performance.now() - t0) / 1000).toFixed(2) + 's · ' + acc.length + ' 字');
   }catch(err){

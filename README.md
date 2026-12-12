@@ -327,6 +327,7 @@ body: {sid, screenRecordId, query:{content, type, url, customJsonData},
 - **必须用有头浏览器打开页面**。headless 会被京东检测，页面白屏、初始化接口不触发。
 - **会话 sid 会过期**。过期后打开一次 `http://127.0.0.1:8899/` 自动刷新。
 - **登录态有时效**。`thor` 过期后需重新扫码（`重新登录.bat`）。
+- **单次输出有长度上限（约 11000 字）**。超长回答（比如完整 SVG 动画、大段代码）会写到一半就正常收尾——`isEnd=true`、`success=true`，不是报错。此时说「继续」可接着输出，或把需求拆成几段问（先要结构、再要样式、再要脚本）。
 - **聊天记录存在浏览器 localStorage**。换浏览器、换端口、清缓存都会丢。
 
 ---
@@ -343,6 +344,7 @@ body: {sid, screenRecordId, query:{content, type, url, customJsonData},
 | 页面白屏、只有骨架屏                  | beta 网关没改写或未登录，看服务端日志         |
 | bat 闪退                      | 用 cmd 进目录手动跑 `一键启动.bat` 看报错   |
 | 接口一下子出全文                    | 上游本身如此，非代理问题                  |
+| 回答写到一半停住、代码块没闭合 | 上游单次输出上限（约 11000 字），点「继续输出」或要求分段 |
 
 服务端日志会打印每次转发、`rewrite` 改写和 `captured sid`。
 
